@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Neta Showdown - Parody Fighting Game</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            user-select: none;
+        }
+        body {
+            background: #111;
+            color: #fff;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .screen {
+            display: none;
+            width: 100%;
+            max-width: 800px;
+            height: 100vh;
+            max-height: 500px;
+            position: relative;
+            background: linear-gradient(135deg, #1e1e2f, #2a1b3d);
+            border: 3px solid #ff9800;
+            border-radius: 12px;
+            overflow: hidden;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+        }
+        .active {
+            display: flex;
+        }
+
+        /* 1. HOME SCREEN */
+        .title {
+            font-size: 2.5rem;
+            font-weight: 900;
+            text-align: center;
+            color: #ffcc00;
+            text-shadow: 3px 3px 0px #d32f2f;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+        .subtitle {
+            font-size: 1rem;
+            color: #ddd;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .btn {
+            background: linear-gradient(45deg, #ff5722, #ff9800);
+            color: white;
+            border: none;
+            padding: 15px 45px;
+            font-size: 1.4rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 87, 34, 0.5);
+            transition: transform 0.1s;
+        }
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        /* 2. CHARACTER SELECT SCREEN */
+        .select-header {
+            font-size: 1.5rem;
+            color: #ffcc00;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        .char-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            width: 100%;
+            max-width: 500px;
+            margin-bottom: 20px;
+        }
+        .char-card {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid #555;
+            border-radius: 10px;
+            padding: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .char-card.selected {
+            border-color: #00e676;
+            background: rgba(0, 230, 118, 0.2);
+            transform: scale(1.03);
+        }
+        .char-avatar {
+            font-size: 2.5rem;
+            margin-bottom: 5px;
+        }
+        .char-name {
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: #fff;
+        }
+        .char-power {
+            font-size: 0.75rem;
+            color: #ffab40;
+            margin-top: 3px;
+        }
+
+        /* 3. FIGHT ARENA SCREEN */
+        #arena-screen {
+            justify-content: space-between;
+            background: linear-gradient(to bottom, #3a6186, #89253e);
+        }
+        .hud {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            z-index: 10;
+        }
+        .player-hud {
+            width: 45%;
+        }
+        .hud-name {
+            font-weight: bold;
+            font-size: 0.9rem;
+            margin-bottom: 4px;
+            text-shadow: 1px 1px 2px #000;
+        }
+        .health-bar-bg {
+            width: 100%;
+            height: 18px;
+            background: #333;
+            border: 2px solid #fff;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        .health-fill {
+            height: 100%;
+            width: 100%;
+            background: #00e676;
+            transition: width 0.2s;
+        }
+        .vs-badge {
+            font-weight: 900;
+            color: #ffcc00;
+            font-size: 1.2rem;
+        }
+
+        /* Stage & Fighters */
+        .stage {
+            position: relative;
+            width: 100%;
+            height: 220px;
+            border-bottom: 6px solid #222;
+            display: flex;
+            align-items: flex-end;
+        }
+        .fighter {
+            position: absolute;
+            bottom: 0;
+            width: 70px;
+            height: 100px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            transition: left 0.1s;
+        }
+        .dialogue-bubble {
+            position: absolute;
+            top: 10px;
+            background: #fff;
+            color: #000;
+            padding: 8px 14px;
+            border-radius: 15px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+            display: none;
+            z-index: 20;
+        }
+
+        /* Mobile Controls */
+        .controls {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding-top: 10px;
+        }
+        .ctrl-group {
+            display: flex;
+            gap: 10px;
+        }
+        .ctrl-btn {
+            background: rgba(255,255,255,0.2);
+            border: 2px solid #fff;
+            color: #fff;
+            padding: 12px 18px;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+        .ctrl-btn.special {
+            background: #d32f2f;
+            border-color: #ffcc00;
+        }
+        .ctrl-btn:active {
+            background: rgba(255,255,255,0.5);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SCREEN 1: HOME MENU -->
+    <div id="home-screen" class="screen active">
+        <div class="title">NETA SHOWDOWN</div>
+        <div class="subtitle">असली मजाकिया महासंग्राम (Parody Edition)</div>
+        <button class="btn" onclick="goToSelect()">▶ PLAY GAME</button>
+    </div>
+
+    <!-- SCREEN 2: CHARACTER SELECT -->
+    <div id="select-screen" class="screen">
+        <div class="select-header">अपना खिलाड़ी चुनें (Choose Fighter)</div>
+        <div class="char-grid" id="char-grid">
+            <!-- JS से कैरेक्टर कार्ड्स लोड होंगे -->
+        </div>
+        <button class="btn" id="fight-btn" onclick="startFight()" style="padding: 12px 35px; font-size: 1.2rem;">🔥 FIGHT!</button>
+    </div>
+
+    <!-- SCREEN 3: FIGHT ARENA -->
+    <div id="arena-screen" class="screen">
+        <div class="hud">
+            <div class="player-hud">
+                <div class="hud-name" id="p1-name">Player 1</div>
+                <div class="health-bar-bg"><div class="health-fill" id="p1-hp"></div></div>
+            </div>
+            <div class="vs-badge">VS</div>
+            <div class="player-hud" style="text-align: right;">
+                <div class="hud-name" id="p2-name">CPU</div>
+                <div class="health-bar-bg"><div class="health-fill" id="p2-hp"></div></div>
+            </div>
+        </div>
+
+        <div class="dialogue-bubble" id="dialogue-box">"मित्रों! ये लो लेज़र अटैक!"</div>
+
+        <div class="stage" id="stage">
+            <div class="fighter" id="p1-fighter" style="left: 40px;">🧔🏻</div>
+            <div class="fighter" id="p2-fighter" style="left: 250px;">👴🏽</div>
+        </div>
+
+        <div class="controls">
+            <div class="ctrl-group">
+                <button class="ctrl-btn" onclick="movePlayer(-25)">⬅️ पीछे</button>
+                <button class="ctrl-btn" onclick="movePlayer(25)">आगे ➡️</button>
+            </div>
+            <div class="ctrl-group">
+                <button class="ctrl-btn" onclick="attack('punch')">👊 पंच</button>
+                <button class="ctrl-btn special" onclick="attack('special')">⚡ स्पेशल</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // कैरेक्टर्स का डेटा
+        const characters = [
+            { id: 0, name: "मित्रमैन (Mitraman)", emoji: "🧔🏻", power: "मास्टरस्ट्रोक बीम", dialogue: "मित्रों! अब होगा असली धमाका!" },
+            { id: 1, name: "बापू जी (Bapu Ji)", emoji: "👴🏽", power: "चरखा चक्रव्यूह", dialogue: "अहिंसा परमो धर्म... पर अब नहीं!" },
+            { id: 2, name: "बुलडोज़र बाबा", emoji: "🧘‍♂️", power: "बुलडोज़र स्मैश", dialogue: "अब सबका हिसाब बराबर होगा!" },
+            { id: 3, name: "युवा नेता (Yuva Neta)", emoji: "👦🏻", power: "आलू-सोना ब्लास्ट", dialogue: "इधर से आलू डालो, उधर से पंच निकलेगा!" }
+        ];
+
+        let selectedCharIndex = 0;
+        let cpuCharIndex = 1;
+        let p1Pos = 40;
+        let p2Pos = 240;
+        let p1Health = 100;
+        let p2Health = 100;
+
+        // कैरेक्टर ग्रिड बनाना
+        const charGrid = document.getElementById('char-grid');
+        characters.forEach((char, index) => {
+            const card = document.createElement('div');
+            card.className = 'char-card' + (index === 0 ? ' selected' : '');
+            card.innerHTML = `
+                <div class="char-avatar">${char.emoji}</div>
+                <div class="char-name">${char.name}</div>
+                <div class="char-power">⚡ ${char.power}</div>
+            `;
+            card.onclick = () => selectCharacter(index, card);
+            charGrid.appendChild(card);
+        });
+
+        function selectCharacter(index, cardElement) {
+            selectedCharIndex = index;
+            document.querySelectorAll('.char-card').forEach(c => c.classList.remove('selected'));
+            cardElement.classList.add('selected');
+        }
+
+        function switchScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        function goToSelect() {
+            switchScreen('select-screen');
+        }
+
+        function startFight() {
+            // CPU के लिए रैंडम अलग कैरेक्टर चुनना
+            cpuCharIndex = (selectedCharIndex + 1) % characters.length;
+
+            const p1 = characters[selectedCharIndex];
+            const p2 = characters[cpuCharIndex];
+
+            document.getElementById('p1-name').innerText = p1.name;
+            document.getElementById('p2-name').innerText = p2.name;
+            document.getElementById('p1-fighter').innerText = p1.emoji;
+            document.getElementById('p2-fighter').innerText = p2.emoji;
+
+            p1Health = 100;
+            p2Health = 100;
+            p1Pos = 40;
+            p2Pos = 240;
+            updatePositions();
+            updateHealth();
+
+            switchScreen('arena-screen');
+        }
+
+        function updatePositions() {
+            document.getElementById('p1-fighter').style.left = p1Pos + 'px';
+            document.getElementById('p2-fighter').style.left = p2Pos + 'px';
+        }
+
+        function updateHealth() {
+            document.getElementById('p1-hp').style.width = Math.max(0, p1Health) + '%';
+            document.getElementById('p2-hp').style.width = Math.max(0, p2Health) + '%';
+        }
+
+        function movePlayer(step) {
+            const stageWidth = document.getElementById('stage').offsetWidth - 70;
+            p1Pos = Math.max(10, Math.min(stageWidth, p1Pos + step));
+            updatePositions();
+        }
+
+        function showDialogue(text) {
+            const box = document.getElementById('dialogue-box');
+            box.innerText = text;
+            box.style.display = 'block';
+            setTimeout(() => { box.style.display = 'none'; }, 1800);
+        }
+
+        function attack(type) {
+            const p1 = characters[selectedCharIndex];
+            const distance = Math.abs(p1Pos - p2Pos);
+
+            if (type === 'special') {
+                showDialogue(p1.dialogue);
+            }
+
+            // रेंज चेक करना
+            const range = type === 'special' ? 180 : 90;
+            const damage = type === 'special' ? 20 : 8;
+
+            if (distance <= range) {
+                p2Health -= damage;
+                updateHealth();
+                
+                // CPU का हल्का काउंटर अटैक
+                setTimeout(() => {
+                    if (p2Health > 0) {
+                        p1Health -= 6;
+                        updateHealth();
+                        checkWinner();
+                    }
+                }, 400);
+            }
+            checkWinner();
+        }
+
+        function checkWinner() {
+            if (p2Health <= 0) {
+                alert("🎉 जीत गए! " + characters[selectedCharIndex].name + " ने मुकाबला जीत लिया!");
+                switchScreen('home-screen');
+            } else if (p1Health <= 0) {
+                alert("💀 हार गए! " + characters[cpuCharIndex].name + " जीत गया!");
+                switchScreen('home-screen');
+            }
+        }
+    </script>
+</body>
+</html>
