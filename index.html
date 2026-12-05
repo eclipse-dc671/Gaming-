@@ -3,12 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SJ SONS JEWELLERYS | Royal Showroom & Catalogue</title>
-    <!-- Google Fonts: Italian Luxury Italic & Clean Sans -->
+    <title>SJ SONS JEWELLERYS | Official Digital Showroom</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
@@ -20,26 +18,23 @@
             <div class="ann-left">
                 <span><i class="fa-regular fa-gem"></i> 100% BIS Hallmarked Gold & Silver</span>
                 <span class="divider">|</span>
-                <span>Royal Digital Catalogue</span>
+                <span>Official Showroom Catalogue</span>
             </div>
             <div class="ann-right">
-                <span><i class="fa-solid fa-sparkles"></i> Fresh Bridal Stock Arrived</span>
-                <span class="divider">|</span>
-                <span><i class="fa-solid fa-store"></i> Kasganj, Uttar Pradesh</span>
+                <span><i class="fa-brands fa-whatsapp"></i> Join Our Official WhatsApp Group for Daily New Stock</span>
             </div>
         </div>
     </div>
 
-    <!-- 2. PREMIUM HEADER WITH GLOWING SHOP NAME & ITALIAN MENU -->
+    <!-- 2. PREMIUM HEADER -->
     <header class="main-header" id="header">
         <div class="container header-flex">
-            <!-- Mobile Menu Button -->
             <button class="hamburger-btn" id="hamburgerBtn" aria-label="Menu">
                 <i class="fa-solid fa-bars"></i>
             </button>
 
-            <!-- Glowing Interactive Brand Logo -->
-            <div class="brand-logo" id="brandGlowTrigger" title="Click for Royal Showroom Welcome">
+            <!-- Glowing Shop Name -->
+            <div class="brand-logo" id="brandGlowTrigger" title="Click for Showroom Welcome">
                 <i class="fa-solid fa-crown crown-icon"></i>
                 <div class="logo-text">
                     <span class="brand-title glowing-title">SJ SONS JEWELLERYS</span>
@@ -55,17 +50,21 @@
                 <button class="nav-link italian-nav" onclick="switchPage('contact-page', this)">Contact</button>
             </nav>
 
-            <!-- Header Icons (Search & Saved Shortlist) -->
+            <!-- Header Actions -->
             <div class="header-actions">
                 <button class="icon-btn" id="searchToggleBtn" title="Search Designs">
                     <i class="fa-solid fa-magnifying-glass"></i>
                 </button>
-                <button class="icon-btn wishlist-trigger" id="wishlistOpenBtn" title="Shortlisted Designs">
+                <button class="icon-btn wishlist-trigger" id="wishlistOpenBtn" title="Saved Designs">
                     <i class="fa-regular fa-heart"></i>
                     <span class="badge" id="wishlistCount">0</span>
                 </button>
-                <a href="https://wa.me/919876543210?text=Hello%20SJ%20SONS%20JEWELLERYS,%20I%20want%20to%20check%20stock%20availability." target="_blank" class="header-wa-btn">
-                    <i class="fa-brands fa-whatsapp"></i> Check Stock
+                <button class="icon-btn guest-nav-btn" id="guestNavBtn" title="Guest Account">
+                    <i class="fa-regular fa-user"></i>
+                    <span id="guestNavText">Login</span>
+                </button>
+                <a href="https://chat.whatsapp.com/KnQb35X3sCjGV93muLNjyP?s=cl&p=a&iam=2" target="_blank" class="header-wa-btn">
+                    <i class="fa-brands fa-whatsapp"></i> Join Group
                 </a>
             </div>
         </div>
@@ -90,13 +89,14 @@
             <li><button class="drawer-link italian-nav" onclick="switchPage('home-page'); closeMenu();">Home</button></li>
             <li><button class="drawer-link italian-nav" onclick="switchPage('gallery-page'); closeMenu();">New Stock Gallery</button></li>
             <li><button class="drawer-link italian-nav" onclick="switchPage('about-page'); closeMenu();">About Showroom</button></li>
-            <li><button class="drawer-link italian-nav" onclick="switchPage('contact-page'); closeMenu();">Contact & Location</button></li>
+            <li><button class="drawer-link italian-nav" onclick="switchPage('contact-page'); closeMenu();">Contact & QR Group</button></li>
+            <li><button class="drawer-link italian-nav" onclick="closeMenu(); document.getElementById('guestNavBtn').click();">Guest Account Login</button></li>
         </ul>
     </div>
     <div class="drawer-backdrop" id="drawerBackdrop"></div>
 
     <!-- =========================================================
-         PAGE 1: HOME PAGE (SHOWROOM SHOWCASE & STOCK STATUS)
+         PAGE 1: HOME PAGE
          ========================================================= -->
     <main id="home-page" class="spa-page active-page">
         
@@ -115,10 +115,12 @@
                         <span>Elegance Forever...</span>
                         <span class="line"></span>
                     </div>
-                    <p class="hero-desc">Explore Our Exclusive Gold, Diamond & Bridal Showcase. Check Live Showroom Stock & Reserve Your Favourite Designs.</p>
+                    <p class="hero-desc">Official Showroom Showcase. Check Live Jewellery Stock & Join Our WhatsApp Group to Chat Directly With Us.</p>
                     <div class="hero-btns">
-                        <button onclick="switchPage('gallery-page')" class="btn-gold">View New Stock Gallery <i class="fa-solid fa-arrow-right"></i></button>
-                        <button onclick="switchPage('about-page')" class="btn-outline-gold">About Our Showroom</button>
+                        <a href="https://chat.whatsapp.com/KnQb35X3sCjGV93muLNjyP?s=cl&p=a&iam=2" target="_blank" class="btn-gold">
+                            <i class="fa-brands fa-whatsapp"></i> Join WhatsApp Group
+                        </a>
+                        <button onclick="switchPage('gallery-page')" class="btn-outline-gold">New Stock Gallery →</button>
                     </div>
                 </div>
             </div>
@@ -152,7 +154,7 @@
             </div>
         </section>
 
-        <!-- FEATURED SHOWCASE (NO PRICES - ONLY STOCK STATUS + 3D GLOW CARDS) -->
+        <!-- FEATURED SHOWCASE (NO PRICES - 3D PRESS & GOLDEN GLOW CARDS) -->
         <section class="section-padding cream-bg" id="featured">
             <div class="container">
                 <div class="section-header">
@@ -161,11 +163,11 @@
                         <h2>Showroom Showcase</h2>
                         <span class="orn-line"></span>
                     </div>
-                    <p class="section-subtitle">Tap any design card to inspect — Check live showroom availability</p>
+                    <p class="section-subtitle">Tap any card for royal glow — Join WhatsApp group to ask about any design</p>
                 </div>
 
                 <div id="noSearchResults" class="no-results" style="display: none;">
-                    <p>No design matched your search. Try searching "Bridal", "Necklace", "Ring" or "Earrings".</p>
+                    <p>No design matched your search. Try "Bridal", "Necklace", "Ring" or "Earrings".</p>
                 </div>
 
                 <div class="product-grid" id="productGrid">
@@ -181,9 +183,9 @@
                         <div class="product-info">
                             <h3>Royal Bridal Haathphool & Jhumka</h3>
                             <p class="design-code">Code: #SJ-101 • 22K Hallmarked</p>
-                            <button class="btn-card-wa" onclick="enquireWhatsApp('Royal Bridal Haathphool & Jhumka (#SJ-101)', 'In Stock')">
-                                <i class="fa-brands fa-whatsapp"></i> Ask Availability
-                            </button>
+                            <a href="https://chat.whatsapp.com/KnQb35X3sCjGV93muLNjyP?s=cl&p=a&iam=2" target="_blank" class="btn-card-wa">
+                                <i class="fa-brands fa-whatsapp"></i> Ask in WhatsApp Group
+                            </a>
                         </div>
                     </div>
 
@@ -199,9 +201,9 @@
                         <div class="product-info">
                             <h3>Diamond & Gold Bridal Box Set</h3>
                             <p class="design-code">Code: #SJ-102 • Bridal Edition</p>
-                            <button class="btn-card-wa" onclick="enquireWhatsApp('Diamond & Gold Bridal Box Set (#SJ-102)', 'New Arrival')">
-                                <i class="fa-brands fa-whatsapp"></i> Ask Availability
-                            </button>
+                            <a href="https://chat.whatsapp.com/KnQb35X3sCjGV93muLNjyP?s=cl&p=a&iam=2" target="_blank" class="btn-card-wa">
+                                <i class="fa-brands fa-whatsapp"></i> Ask in WhatsApp Group
+                            </a>
                         </div>
                     </div>
 
@@ -217,9 +219,9 @@
                         <div class="product-info">
                             <h3>Royal Floral Gold Necklace Set</h3>
                             <p class="design-code">Code: #SJ-103 • Pure Gold</p>
-                            <button class="btn-card-wa" onclick="enquireWhatsApp('Royal Floral Gold Necklace Set (#SJ-103)', 'In Stock')">
-                                <i class="fa-brands fa-whatsapp"></i> Ask Availability
-                            </button>
+                            <a href="https://chat.whatsapp.com/KnQb35X3sCjGV93muLNjyP?s=cl&p=a&iam=2" target="_blank" class="btn-card-wa">
+                                <i class="fa-brands fa-whatsapp"></i> Ask in WhatsApp Group
+                            </a>
                         </div>
                     </div>
 
@@ -235,16 +237,16 @@
                         <div class="product-info">
                             <h3>Rose Gold Floral Ring & Pendant</h3>
                             <p class="design-code">Code: #SJ-104 • Custom Craft</p>
-                            <button class="btn-card-wa" onclick="enquireWhatsApp('Rose Gold Floral Ring & Pendant (#SJ-104)', 'Made on Order')">
-                                <i class="fa-brands fa-whatsapp"></i> Book Custom Order
-                            </button>
+                            <a href="https://chat.whatsapp.com/KnQb35X3sCjGV93muLNjyP?s=cl&p=a&iam=2" target="_blank" class="btn-card-wa">
+                                <i class="fa-brands fa-whatsapp"></i> Book in WhatsApp Group
+                            </a>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- SIGNATURE COLLECTIONS -->
+        <!-- SIGNATURE CATEGORIES + WHATSAPP QR BANNER -->
         <section class="section-padding light-beige-bg">
             <div class="container">
                 <div class="section-header">
@@ -263,7 +265,7 @@
                             <span class="col-tag">In Stock at Showroom</span>
                             <h3>Bridal Jewellery Collection</h3>
                             <p>Complete Dulhan sets, Haathphool & Jhumkas.</p>
-                            <button class="btn-gold-sm" onclick="enquireWhatsApp('Bridal Jewellery Collection', 'Stock Enquiry')">Check Bridal Stock →</button>
+                            <a href="https://chat.whatsapp.com/KnQb35X3sCjGV93muLNjyP?s=cl&p=a&iam=2" target="_blank" class="btn-gold-sm">Join Group for Bridal Stock →</a>
                         </div>
                     </div>
 
@@ -273,7 +275,7 @@
                             <span class="col-tag">Fresh Stock Available</span>
                             <h3>Necklace Collection</h3>
                             <p>22K Hallmarked gold chokers & floral sets.</p>
-                            <button class="btn-gold-sm" onclick="enquireWhatsApp('Necklace Collection', 'Stock Enquiry')">Check Necklace Stock →</button>
+                            <a href="https://chat.whatsapp.com/KnQb35X3sCjGV93muLNjyP?s=cl&p=a&iam=2" target="_blank" class="btn-gold-sm">Join Group for Necklaces →</a>
                         </div>
                     </div>
 
@@ -283,7 +285,7 @@
                             <span class="col-tag">Limited Pieces</span>
                             <h3>Earrings & Layered Chains</h3>
                             <p>Gold hoops, chandbalis & daily-wear chains.</p>
-                            <button class="btn-gold-sm" onclick="enquireWhatsApp('Earrings Collection', 'Stock Enquiry')">Check Earrings Stock →</button>
+                            <a href="https://chat.whatsapp.com/KnQb35X3sCjGV93muLNjyP?s=cl&p=a&iam=2" target="_blank" class="btn-gold-sm">Join Group for Earrings →</a>
                         </div>
                     </div>
 
@@ -293,8 +295,24 @@
                             <span class="col-tag">Custom & Ready</span>
                             <h3>Rings & Pendants</h3>
                             <p>Rose gold floral rings & solitaire bands.</p>
-                            <button class="btn-gold-sm" onclick="enquireWhatsApp('Rings Collection', 'Stock Enquiry')">Check Rings Stock →</button>
+                            <a href="https://chat.whatsapp.com/KnQb35X3sCjGV93muLNjyP?s=cl&p=a&iam=2" target="_blank" class="btn-gold-sm">Join Group for Rings →</a>
                         </div>
+                    </div>
+                </div>
+
+                <!-- OFFICIAL WHATSAPP GROUP QR CARD -->
+                <div class="wa-qr-banner tilt-glow-card">
+                    <div class="wa-qr-info">
+                        <span class="sub-label">DIRECT COMMUNITY ACCESS</span>
+                        <h3 class="italian-heading">Join SJ SONS JEWELLERYS Official WhatsApp Group</h3>
+                        <p>Get instant updates whenever new gold, silver, or bridal stock arrives at our showroom. Scan the QR code or tap the button below to join and chat directly.</p>
+                        <a href="https://chat.whatsapp.com/KnQb35X3sCjGV93muLNjyP?s=cl&p=a&iam=2" target="_blank" class="btn-gold">
+                            <i class="fa-brands fa-whatsapp"></i> Tap Here to Join Group Now
+                        </a>
+                    </div>
+                    <div class="wa-qr-box">
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://chat.whatsapp.com/KnQb35X3sCjGV93muLNjyP?s=cl%26p=a%26iam=2" alt="SJ Sons Jewellerys WhatsApp Group QR Code">
+                        <span>Scan with WhatsApp Camera</span>
                     </div>
                 </div>
             </div>
@@ -302,7 +320,7 @@
     </main>
 
     <!-- =========================================================
-         PAGE 2: NEW STOCK GALLERY (अलग पेज - सारा नया माल यहाँ दिखेगा)
+         PAGE 2: NEW STOCK GALLERY
          ========================================================= -->
     <section id="gallery-page" class="spa-page section-padding cream-bg">
         <div class="container">
@@ -315,34 +333,14 @@
                 <p class="section-subtitle">Latest Jewellery Designs Arrived at SJ SONS JEWELLERYS</p>
             </div>
 
-            <!-- Filter Buttons for Stock Status -->
             <div class="gallery-filters">
                 <button class="g-filter-btn active" onclick="filterGallery('all', this)">All Arrivals</button>
                 <button class="g-filter-btn" onclick="filterGallery('in-stock', this)">In Stock Now</button>
                 <button class="g-filter-btn" onclick="filterGallery('out-stock', this)">Out of Stock / Bookable</button>
             </div>
 
-            <!-- Live Photo Preview Uploader (Showroom Owner Preview Tool) -->
+            <!-- Live Photo Preview Uploader -->
             <div class="owner-preview-bar">
                 <div>
                     <h4><i class="fa-solid fa-camera-retro"></i> Add / Preview New Stock Photo</h4>
-                    <p>Select a photo from your phone to preview it instantly in the gallery</p>
-                </div>
-                <label class="btn-gold-sm" style="cursor:pointer;">
-                    <i class="fa-solid fa-plus"></i> Select New Photo
-                    <input type="file" id="newStockPhotoInput" accept="image/*" style="display:none;">
-                </label>
-            </div>
-
-            <!-- Gallery Grid -->
-            <div class="product-grid" id="stockGalleryGrid">
-                <div class="product-card tilt-glow-card gallery-item" data-stock="in-stock">
-                    <div class="product-img-wrap">
-                        <span class="stock-badge new-stock">Just Arrived</span>
-                        <img src="hero.jpg" alt="Royal Bridal Nath Set">
-                    </div>
-                    <div class="product-info">
-                        <h3>Royal Bridal Pearl Nath & Choker</h3>
-                        <p class="design-code">Status: Available at Showroom</p>
-                        <button class="btn-card-wa" onclick="enquireWhatsApp('Royal Bridal Pearl Nath & Choker', 'Gallery Stock')">
-                            <i class="fa-brands 
+     
