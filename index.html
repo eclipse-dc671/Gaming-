@@ -55,8 +55,8 @@
                 <div class="dropdown">
                     <a href="#collections" class="nav-link">Collections <i class="fa-solid fa-chevron-down"></i></a>
                     <div class="dropdown-menu">
-                        <a href="#necklace-sec">Necklace Collection</a>
                         <a href="#bridal-sec">Bridal Jewellery</a>
+                        <a href="#necklace-sec">Necklace Collection</a>
                         <a href="#earrings-sec">Earrings & Jhumka</a>
                         <a href="#rings-sec">Rings Collection</a>
                     </div>
@@ -100,8 +100,8 @@
         <ul class="drawer-links">
             <li><a href="#home" class="drawer-link">Home</a></li>
             <li><a href="#collections" class="drawer-link">Explore Collections</a></li>
-            <li><a href="#necklace-sec" class="drawer-link">Necklace Collection</a></li>
             <li><a href="#bridal-sec" class="drawer-link">Bridal Jewellery</a></li>
+            <li><a href="#necklace-sec" class="drawer-link">Necklace Collection</a></li>
             <li><a href="#earrings-sec" class="drawer-link">Earrings & Jhumka</a></li>
             <li><a href="#rings-sec" class="drawer-link">Rings Collection</a></li>
             <li><a href="#featured" class="drawer-link">Featured Jewellery</a></li>
@@ -111,10 +111,10 @@
     </div>
     <div class="drawer-backdrop" id="drawerBackdrop"></div>
 
-    <!-- 3. HERO BANNER -->
+    <!-- 3. HERO BANNER (hero.jpg) -->
     <section class="hero-section" id="home">
         <div class="hero-bg">
-            <img src="images/hero.jpg" alt="SJ Sons Bridal Jewellery" onerror="this.src='https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=1600&q=80'">
+            <img src="hero.jpg" alt="SJ Sons Bridal Jewellery">
             <div class="hero-gradient"></div>
         </div>
         <div class="container hero-content">
@@ -135,17 +135,17 @@
         </div>
     </section>
 
-    <!-- 4. EXPLORE COLLECTIONS STRIP (ICON + VISUAL CATEGORIES) -->
+    <!-- 4. EXPLORE COLLECTIONS STRIP -->
     <section class="category-strip" id="collections">
         <div class="container">
             <div class="category-grid">
-                <a href="#necklace-sec" class="cat-item">
-                    <div class="cat-icon-box"><i class="fa-solid fa-gem"></i></div>
-                    <span>Gold Necklace</span>
-                </a>
                 <a href="#bridal-sec" class="cat-item">
                     <div class="cat-icon-box"><i class="fa-solid fa-crown"></i></div>
                     <span>Bridal Jewellery</span>
+                </a>
+                <a href="#necklace-sec" class="cat-item">
+                    <div class="cat-icon-box"><i class="fa-solid fa-gem"></i></div>
+                    <span>Gold Necklace</span>
                 </a>
                 <a href="#earrings-sec" class="cat-item">
                     <div class="cat-icon-box"><i class="fa-solid fa-sparkles"></i></div>
@@ -163,7 +163,7 @@
         </div>
     </section>
 
-    <!-- 5. FEATURED PRODUCTS SECTION -->
+    <!-- 5. FEATURED PRODUCTS SECTION (आपकी अपलोड की गई फोटो के साथ) -->
     <section class="section-padding cream-bg" id="featured">
         <div class="container">
             <div class="section-header">
@@ -181,84 +181,84 @@
             </div>
 
             <div class="product-grid" id="productGrid">
-                <!-- Product 1 -->
-                <div class="product-card" data-name="Diamond Pearl Nath & Choker Set" data-category="bridal">
+                <!-- Product 1: bridal.jpg (हाथफूल और झुमके वाली फोटो सबसे पहले) -->
+                <div class="product-card" data-name="Royal Bridal Haathphool & Jhumka Set" data-category="bridal">
                     <div class="product-img-wrap">
                         <span class="tag-badge">Bestseller</span>
-                        <button class="wishlist-btn" data-id="1" data-name="Diamond Pearl Nath & Choker Set" data-price="₹48,999" data-img="images/product1.jpg" title="Add to Wishlist">
+                        <button class="wishlist-btn" data-id="1" data-name="Royal Bridal Haathphool & Jhumka Set" data-price="₹52,999" data-img="bridal.jpg" title="Add to Wishlist">
                             <i class="fa-regular fa-heart"></i>
                         </button>
-                        <img src="images/product1.jpg" alt="Diamond Pearl Nath Set" onerror="this.src='https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=600&q=80'">
+                        <img src="bridal.jpg" alt="Royal Bridal Haathphool & Jhumka Set">
                     </div>
                     <div class="product-info">
-                        <h3>Diamond Pearl Nath & Choker Set</h3>
+                        <h3>Royal Bridal Haathphool & Jhumka Set</h3>
                         <div class="price-row">
-                            <span class="curr-price">₹48,999</span>
-                            <span class="old-price">₹54,999</span>
+                            <span class="curr-price">₹52,999</span>
+                            <span class="old-price">₹59,999</span>
                         </div>
-                        <button class="btn-card-wa" onclick="enquireWhatsApp('Diamond Pearl Nath & Choker Set', '₹48,999')">
+                        <button class="btn-card-wa" onclick="enquireWhatsApp('Royal Bridal Haathphool & Jhumka Set', '₹52,999')">
                             <i class="fa-brands fa-whatsapp"></i> Enquire on WhatsApp
                         </button>
                     </div>
                 </div>
 
-                <!-- Product 2 -->
-                <div class="product-card" data-name="Royal Floral Gold Necklace Set" data-category="necklace">
+                <!-- Product 2: product1.jpg -->
+                <div class="product-card" data-name="Diamond & Gold Bridal Box Set" data-category="bridal">
                     <div class="product-img-wrap">
                         <span class="tag-badge">22K Hallmark</span>
-                        <button class="wishlist-btn" data-id="2" data-name="Royal Floral Gold Necklace Set" data-price="₹64,500" data-img="images/product2.jpg" title="Add to Wishlist">
+                        <button class="wishlist-btn" data-id="2" data-name="Diamond & Gold Bridal Box Set" data-price="₹64,500" data-img="product1.jpg" title="Add to Wishlist">
                             <i class="fa-regular fa-heart"></i>
                         </button>
-                        <img src="images/product2.jpg" alt="Royal Floral Necklace Set" onerror="this.src='https://images.unsplash.com/photo-1601121141799-c70a15869c10?auto=format&fit=crop&w=600&q=80'">
+                        <img src="product1.jpg" alt="Diamond & Gold Bridal Box Set">
                     </div>
                     <div class="product-info">
-                        <h3>Royal Floral Gold Necklace Set</h3>
+                        <h3>Diamond & Gold Bridal Box Set</h3>
                         <div class="price-row">
                             <span class="curr-price">₹64,500</span>
                             <span class="old-price">₹71,000</span>
                         </div>
-                        <button class="btn-card-wa" onclick="enquireWhatsApp('Royal Floral Gold Necklace Set', '₹64,500')">
+                        <button class="btn-card-wa" onclick="enquireWhatsApp('Diamond & Gold Bridal Box Set', '₹64,500')">
                             <i class="fa-brands fa-whatsapp"></i> Enquire on WhatsApp
                         </button>
                     </div>
                 </div>
 
-                <!-- Product 3 -->
-                <div class="product-card" data-name="Traditional Antique Gold Jhumka" data-category="earrings">
+                <!-- Product 3: necklace.jpg -->
+                <div class="product-card" data-name="Royal Floral Gold Necklace Set" data-category="necklace">
                     <div class="product-img-wrap">
-                        <button class="wishlist-btn" data-id="3" data-name="Traditional Antique Gold Jhumka" data-price="₹24,999" data-img="images/product3.jpg" title="Add to Wishlist">
+                        <button class="wishlist-btn" data-id="3" data-name="Royal Floral Gold Necklace Set" data-price="₹44,999" data-img="necklace.jpg" title="Add to Wishlist">
                             <i class="fa-regular fa-heart"></i>
                         </button>
-                        <img src="images/product3.jpg" alt="Traditional Gold Jhumka" onerror="this.src='https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=600&q=80'">
+                        <img src="necklace.jpg" alt="Royal Floral Gold Necklace Set">
                     </div>
                     <div class="product-info">
-                        <h3>Traditional Antique Gold Jhumka</h3>
+                        <h3>Royal Floral Gold Necklace Set</h3>
                         <div class="price-row">
-                            <span class="curr-price">₹24,999</span>
-                            <span class="old-price">₹28,500</span>
+                            <span class="curr-price">₹44,999</span>
+                            <span class="old-price">₹49,500</span>
                         </div>
-                        <button class="btn-card-wa" onclick="enquireWhatsApp('Traditional Antique Gold Jhumka', '₹24,999')">
+                        <button class="btn-card-wa" onclick="enquireWhatsApp('Royal Floral Gold Necklace Set', '₹44,999')">
                             <i class="fa-brands fa-whatsapp"></i> Enquire on WhatsApp
                         </button>
                     </div>
                 </div>
 
-                <!-- Product 4 -->
-                <div class="product-card" data-name="Maharani Solitaire Diamond Ring" data-category="rings">
+                <!-- Product 4: ring.jpg -->
+                <div class="product-card" data-name="Rose Gold Floral Ring & Pendant Set" data-category="rings">
                     <div class="product-img-wrap">
                         <span class="tag-badge">New Arrival</span>
-                        <button class="wishlist-btn" data-id="4" data-name="Maharani Solitaire Diamond Ring" data-price="₹19,499" data-img="images/product4.jpg" title="Add to Wishlist">
+                        <button class="wishlist-btn" data-id="4" data-name="Rose Gold Floral Ring & Pendant Set" data-price="₹19,499" data-img="ring.jpg" title="Add to Wishlist">
                             <i class="fa-regular fa-heart"></i>
                         </button>
-                        <img src="images/product4.jpg" alt="Solitaire Diamond Ring" onerror="this.src='https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=600&q=80'">
+                        <img src="ring.jpg" alt="Rose Gold Floral Ring & Pendant Set">
                     </div>
                     <div class="product-info">
-                        <h3>Maharani Solitaire Diamond Ring</h3>
+                        <h3>Rose Gold Floral Ring & Pendant Set</h3>
                         <div class="price-row">
                             <span class="curr-price">₹19,499</span>
                             <span class="old-price">₹22,999</span>
                         </div>
-                        <button class="btn-card-wa" onclick="enquireWhatsApp('Maharani Solitaire Diamond Ring', '₹19,499')">
+                        <button class="btn-card-wa" onclick="enquireWhatsApp('Rose Gold Floral Ring & Pendant Set', '₹19,499')">
                             <i class="fa-brands fa-whatsapp"></i> Enquire on WhatsApp
                         </button>
                     </div>
@@ -280,46 +280,46 @@
             </div>
 
             <div class="collections-showcase-grid">
-                <!-- Necklace Collection -->
-                <div class="col-banner-card" id="necklace-sec">
-                    <img src="images/necklace.jpg" alt="Necklace Collection" onerror="this.src='https://images.unsplash.com/photo-1599643477877-530eb83abc8e?auto=format&fit=crop&w=800&q=80'">
-                    <div class="col-overlay">
-                        <span class="col-tag">Royal Heritage</span>
-                        <h3>Necklace Collection</h3>
-                        <p>Intricately carved 22K gold chokers & rani haars.</p>
-                        <button class="btn-gold-sm" onclick="enquireWhatsApp('Necklace Collection', 'Catalogue')">Explore Necklaces <i class="fa-solid fa-arrow-right"></i></button>
-                    </div>
-                </div>
-
-                <!-- Bridal Jewellery Collection -->
+                <!-- Bridal Jewellery Collection (bridal.jpg) -->
                 <div class="col-banner-card" id="bridal-sec">
-                    <img src="images/bridal.jpg" alt="Bridal Jewellery Collection" onerror="this.src='https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=800&q=80'">
+                    <img src="bridal.jpg" alt="Bridal Jewellery Collection">
                     <div class="col-overlay">
                         <span class="col-tag">Wedding Special</span>
                         <h3>Bridal Jewellery Collection</h3>
-                        <p>Complete Dulhan sets crafted to make your big day unforgettable.</p>
+                        <p>Complete Dulhan sets, Haathphool & Jhumkas crafted for your big day.</p>
                         <button class="btn-gold-sm" onclick="enquireWhatsApp('Bridal Jewellery Collection', 'Catalogue')">Explore Bridal <i class="fa-solid fa-arrow-right"></i></button>
                     </div>
                 </div>
 
-                <!-- Earrings Collection -->
+                <!-- Necklace Collection (necklace.jpg) -->
+                <div class="col-banner-card" id="necklace-sec">
+                    <img src="necklace.jpg" alt="Necklace Collection">
+                    <div class="col-overlay">
+                        <span class="col-tag">Royal Heritage</span>
+                        <h3>Necklace Collection</h3>
+                        <p>Intricately carved 22K gold chokers & floral diamond sets.</p>
+                        <button class="btn-gold-sm" onclick="enquireWhatsApp('Necklace Collection', 'Catalogue')">Explore Necklaces <i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <!-- Earrings Collection (earrings.jpg) -->
                 <div class="col-banner-card" id="earrings-sec">
-                    <img src="images/earrings.jpg" alt="Earrings Collection" onerror="this.src='https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=800&q=80'">
+                    <img src="earrings.jpg" alt="Earrings Collection">
                     <div class="col-overlay">
                         <span class="col-tag">Timeless Charm</span>
-                        <h3>Earrings & Jhumka Collection</h3>
-                        <p>Chandbalis, temple jhumkas, and diamond drops.</p>
+                        <h3>Earrings & Layered Chains</h3>
+                        <p>Modern gold hoops, chandbalis & daily-wear chains.</p>
                         <button class="btn-gold-sm" onclick="enquireWhatsApp('Earrings Collection', 'Catalogue')">Explore Earrings <i class="fa-solid fa-arrow-right"></i></button>
                     </div>
                 </div>
 
-                <!-- Rings Collection -->
+                <!-- Rings Collection (ring.jpg) -->
                 <div class="col-banner-card" id="rings-sec">
-                    <img src="images/ring.jpg" alt="Rings Collection" onerror="this.src='https://images.unsplash.com/photo-1603561591411-07134e71a2a9?auto=format&fit=crop&w=800&q=80'">
+                    <img src="ring.jpg" alt="Rings Collection">
                     <div class="col-overlay">
                         <span class="col-tag">Forever Bond</span>
-                        <h3>Rings Collection</h3>
-                        <p>Engagement solitaires, couple bands & traditional gold rings.</p>
+                        <h3>Rings & Pendants Collection</h3>
+                        <p>Rose gold floral rings, engagement solitaires & couple bands.</p>
                         <button class="btn-gold-sm" onclick="enquireWhatsApp('Rings Collection', 'Catalogue')">Explore Rings <i class="fa-solid fa-arrow-right"></i></button>
                     </div>
                 </div>
@@ -361,10 +361,21 @@
         </div>
     </section>
 
-    <!-- 8. ABOUT OUR STORE -->
+    <!-- 8. ABOUT OUR STORE (story.jpg) -->
     <section class="section-padding cream-bg" id="about">
         <div class="container about-grid">
             <div class="about-img-box">
-                <img src="images/story.jpg" alt="SJ Sons Jewellerys Heritage" onerror="this.src='https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&w=800&q=80'">
+                <img src="story.jpg" alt="SJ Sons Jewellerys Heritage">
                 <div class="exp-badge">
-          
+                    <span class="exp-num">100%</span>
+                    <span class="exp-txt">Pure Trust & Purity</span>
+                </div>
+            </div>
+            <div class="about-content">
+                <span class="sub-label">OUR HERITAGE</span>
+                <h2>Crafting Purity & Royal Legacy at SJ SONS JEWELLERYS</h2>
+                <p>At <strong>SJ SONS JEWELLERYS</strong>, every ornament tells a story of unmatched artistry, purity, and timeless tradition. From intricate bridal masterpieces to elegant daily-wear gold and silver designs, our artisans blend royal heritage with modern sophistication.</p>
+                <p>Every piece comes with guaranteed BIS Hallmark certification, transparent pricing, and our promise of lifelong trust.</p>
+                <div class="about-highlights">
+                    <div><i class="fa-solid fa-check-circle"></i> Custom Bridal Orders</div>
+                    <div><i class="fa-solid fa-check-circle"></i> Zero Hidden Making Cha pl
