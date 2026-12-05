@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SJ SONS JEWELLERYS | Elegance Forever</title>
-    <!-- Google Fonts: Luxury Serif & Clean Sans -->
+    <title>SJ SONS JEWELLERYS | Royal Showroom & Catalogue</title>
+    <!-- Google Fonts: Italian Luxury Italic & Clean Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -18,65 +18,54 @@
     <div class="announcement-bar">
         <div class="container announcement-flex">
             <div class="ann-left">
-                <span><i class="fa-regular fa-gem"></i> Premium Hallmarked Jewellery</span>
+                <span><i class="fa-regular fa-gem"></i> 100% BIS Hallmarked Gold & Silver</span>
                 <span class="divider">|</span>
-                <span>Trusted Since Generations</span>
+                <span>Royal Digital Catalogue</span>
             </div>
             <div class="ann-right">
-                <span><i class="fa-solid fa-truck-fast"></i> Free Insured Shipping</span>
+                <span><i class="fa-solid fa-sparkles"></i> Fresh Bridal Stock Arrived</span>
                 <span class="divider">|</span>
-                <span><i class="fa-solid fa-shield-halved"></i> 100% Certified Gold</span>
-                <span class="divider">|</span>
-                <span><i class="fa-solid fa-headset"></i> 24×7 Support</span>
+                <span><i class="fa-solid fa-store"></i> Kasganj, Uttar Pradesh</span>
             </div>
         </div>
     </div>
 
-    <!-- 2. PREMIUM HEADER & LOGO -->
+    <!-- 2. PREMIUM HEADER WITH GLOWING SHOP NAME & ITALIAN MENU -->
     <header class="main-header" id="header">
         <div class="container header-flex">
-            <!-- Mobile Hamburger Button -->
+            <!-- Mobile Menu Button -->
             <button class="hamburger-btn" id="hamburgerBtn" aria-label="Menu">
                 <i class="fa-solid fa-bars"></i>
             </button>
 
-            <!-- Brand Logo -->
-            <a href="#home" class="brand-logo">
+            <!-- Glowing Interactive Brand Logo -->
+            <div class="brand-logo" id="brandGlowTrigger" title="Click for Royal Showroom Welcome">
                 <i class="fa-solid fa-crown crown-icon"></i>
                 <div class="logo-text">
-                    <span class="brand-title">SJ SONS JEWELLERYS</span>
-                    <span class="brand-sub">— Elegance Forever —</span>
+                    <span class="brand-title glowing-title">SJ SONS JEWELLERYS</span>
+                    <span class="brand-sub">— Purity & Royalty Forever —</span>
                 </div>
-            </a>
+            </div>
 
-            <!-- Desktop Navigation -->
+            <!-- Italian Style Multi-Page Navigation -->
             <nav class="desktop-nav">
-                <a href="#home" class="nav-link active">Home</a>
-                <div class="dropdown">
-                    <a href="#collections" class="nav-link">Collections <i class="fa-solid fa-chevron-down"></i></a>
-                    <div class="dropdown-menu">
-                        <a href="#bridal-sec">Bridal Jewellery</a>
-                        <a href="#necklace-sec">Necklace Collection</a>
-                        <a href="#earrings-sec">Earrings & Jhumka</a>
-                        <a href="#rings-sec">Rings Collection</a>
-                    </div>
-                </div>
-                <a href="#featured" class="nav-link">Featured</a>
-                <a href="#about" class="nav-link">About Us</a>
-                <a href="#contact" class="nav-link">Contact</a>
+                <button class="nav-link italian-nav active" onclick="switchPage('home-page', this)">Home</button>
+                <button class="nav-link italian-nav" onclick="switchPage('gallery-page', this)">New Stock Gallery</button>
+                <button class="nav-link italian-nav" onclick="switchPage('about-page', this)">About Showroom</button>
+                <button class="nav-link italian-nav" onclick="switchPage('contact-page', this)">Contact</button>
             </nav>
 
-            <!-- Header Icons (Search & Wishlist) -->
+            <!-- Header Icons (Search & Saved Shortlist) -->
             <div class="header-actions">
-                <button class="icon-btn" id="searchToggleBtn" title="Search Jewellery">
+                <button class="icon-btn" id="searchToggleBtn" title="Search Designs">
                     <i class="fa-solid fa-magnifying-glass"></i>
                 </button>
-                <button class="icon-btn wishlist-trigger" id="wishlistOpenBtn" title="My Wishlist">
+                <button class="icon-btn wishlist-trigger" id="wishlistOpenBtn" title="Shortlisted Designs">
                     <i class="fa-regular fa-heart"></i>
                     <span class="badge" id="wishlistCount">0</span>
                 </button>
-                <a href="https://wa.me/919876543210?text=Hello%20SJ%20SONS%20JEWELLERYS,%20I%20want%20to%20enquire%20about%20your%20jewellery." target="_blank" class="header-wa-btn">
-                    <i class="fa-brands fa-whatsapp"></i> Enquire
+                <a href="https://wa.me/919876543210?text=Hello%20SJ%20SONS%20JEWELLERYS,%20I%20want%20to%20check%20stock%20availability." target="_blank" class="header-wa-btn">
+                    <i class="fa-brands fa-whatsapp"></i> Check Stock
                 </a>
             </div>
         </div>
@@ -85,7 +74,7 @@
         <div class="search-bar-overlay" id="searchBarOverlay">
             <div class="container search-box-wrap">
                 <i class="fa-solid fa-magnifying-glass"></i>
-                <input type="text" id="jewellerySearchInput" placeholder="Search Necklaces, Bridal Sets, Jhumkas, Rings...">
+                <input type="text" id="jewellerySearchInput" placeholder="Search Bridal Sets, Necklaces, Jhumkas, Rings...">
                 <button id="closeSearchBtn"><i class="fa-solid fa-xmark"></i></button>
             </div>
         </div>
@@ -94,288 +83,266 @@
     <!-- MOBILE SLIDE-OUT MENU -->
     <div class="mobile-drawer" id="mobileDrawer">
         <div class="drawer-header">
-            <span class="brand-title">SJ SONS</span>
+            <span class="brand-title glowing-title">SJ SONS</span>
             <button id="closeDrawerBtn"><i class="fa-solid fa-xmark"></i></button>
         </div>
         <ul class="drawer-links">
-            <li><a href="#home" class="drawer-link">Home</a></li>
-            <li><a href="#collections" class="drawer-link">Explore Collections</a></li>
-            <li><a href="#bridal-sec" class="drawer-link">Bridal Jewellery</a></li>
-            <li><a href="#necklace-sec" class="drawer-link">Necklace Collection</a></li>
-            <li><a href="#earrings-sec" class="drawer-link">Earrings & Jhumka</a></li>
-            <li><a href="#rings-sec" class="drawer-link">Rings Collection</a></li>
-            <li><a href="#featured" class="drawer-link">Featured Jewellery</a></li>
-            <li><a href="#about" class="drawer-link">About Our Store</a></li>
-            <li><a href="#contact" class="drawer-link">Contact Us</a></li>
+            <li><button class="drawer-link italian-nav" onclick="switchPage('home-page'); closeMenu();">Home</button></li>
+            <li><button class="drawer-link italian-nav" onclick="switchPage('gallery-page'); closeMenu();">New Stock Gallery</button></li>
+            <li><button class="drawer-link italian-nav" onclick="switchPage('about-page'); closeMenu();">About Showroom</button></li>
+            <li><button class="drawer-link italian-nav" onclick="switchPage('contact-page'); closeMenu();">Contact & Location</button></li>
         </ul>
     </div>
     <div class="drawer-backdrop" id="drawerBackdrop"></div>
 
-    <!-- 3. HERO BANNER (hero.jpg) -->
-    <section class="hero-section" id="home">
-        <div class="hero-bg">
-            <img src="hero.jpg" alt="SJ Sons Bridal Jewellery">
-            <div class="hero-gradient"></div>
-        </div>
-        <div class="container hero-content">
-            <div class="hero-box">
-                <i class="fa-solid fa-crown hero-crown"></i>
-                <h1 class="hero-brand">SJ Sons Jewellerys</h1>
-                <div class="hero-tagline">
-                    <span class="line"></span>
-                    <span>Elegance Forever...</span>
-                    <span class="line"></span>
-                </div>
-                <p class="hero-desc">Discover Timeless Beauty & Royal Craftsmanship with Our Exquisite Hallmarked Gold & Diamond Collection</p>
-                <div class="hero-btns">
-                    <a href="#featured" class="btn-gold">Explore Collection <i class="fa-solid fa-arrow-right"></i></a>
-                    <a href="https://wa.me/919876543210?text=Hello%20SJ%20SONS%20JEWELLERYS,%20Please%20share%20your%20latest%20catalogue." target="_blank" class="btn-outline-gold">WhatsApp Catalogue</a>
+    <!-- =========================================================
+         PAGE 1: HOME PAGE (SHOWROOM SHOWCASE & STOCK STATUS)
+         ========================================================= -->
+    <main id="home-page" class="spa-page active-page">
+        
+        <!-- HERO BANNER -->
+        <section class="hero-section">
+            <div class="hero-bg">
+                <img src="hero.jpg" alt="SJ Sons Bridal Jewellery">
+                <div class="hero-gradient"></div>
+            </div>
+            <div class="container hero-content">
+                <div class="hero-box">
+                    <i class="fa-solid fa-crown hero-crown"></i>
+                    <h1 class="hero-brand glowing-title">SJ Sons Jewellerys</h1>
+                    <div class="hero-tagline">
+                        <span class="line"></span>
+                        <span>Elegance Forever...</span>
+                        <span class="line"></span>
+                    </div>
+                    <p class="hero-desc">Explore Our Exclusive Gold, Diamond & Bridal Showcase. Check Live Showroom Stock & Reserve Your Favourite Designs.</p>
+                    <div class="hero-btns">
+                        <button onclick="switchPage('gallery-page')" class="btn-gold">View New Stock Gallery <i class="fa-solid fa-arrow-right"></i></button>
+                        <button onclick="switchPage('about-page')" class="btn-outline-gold">About Our Showroom</button>
+                    </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- 4. EXPLORE COLLECTIONS STRIP -->
-    <section class="category-strip" id="collections">
-        <div class="container">
-            <div class="category-grid">
-                <a href="#bridal-sec" class="cat-item">
-                    <div class="cat-icon-box"><i class="fa-solid fa-crown"></i></div>
-                    <span>Bridal Jewellery</span>
-                </a>
-                <a href="#necklace-sec" class="cat-item">
-                    <div class="cat-icon-box"><i class="fa-solid fa-gem"></i></div>
-                    <span>Gold Necklace</span>
-                </a>
-                <a href="#earrings-sec" class="cat-item">
-                    <div class="cat-icon-box"><i class="fa-solid fa-sparkles"></i></div>
-                    <span>Earrings & Jhumka</span>
-                </a>
-                <a href="#rings-sec" class="cat-item">
-                    <div class="cat-icon-box"><i class="fa-solid fa-ring"></i></div>
-                    <span>Royal Rings</span>
-                </a>
-                <a href="#featured" class="cat-item">
-                    <div class="cat-icon-box"><i class="fa-solid fa-star"></i></div>
-                    <span>Bestsellers</span>
-                </a>
+        <!-- CATEGORY STRIP -->
+        <section class="category-strip">
+            <div class="container">
+                <div class="category-grid">
+                    <a href="#featured" class="cat-item">
+                        <div class="cat-icon-box"><i class="fa-solid fa-crown"></i></div>
+                        <span>Bridal Sets</span>
+                    </a>
+                    <a href="#featured" class="cat-item">
+                        <div class="cat-icon-box"><i class="fa-solid fa-gem"></i></div>
+                        <span>Gold Necklace</span>
+                    </a>
+                    <a href="#featured" class="cat-item">
+                        <div class="cat-icon-box"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                        <span>Earrings & Jhumka</span>
+                    </a>
+                    <a href="#featured" class="cat-item">
+                        <div class="cat-icon-box"><i class="fa-solid fa-ring"></i></div>
+                        <span>Royal Rings</span>
+                    </a>
+                    <button onclick="switchPage('gallery-page')" class="cat-item" style="background:none; border:none; cursor:pointer;">
+                        <div class="cat-icon-box"><i class="fa-solid fa-star"></i></div>
+                        <span>New Arrivals</span>
+                    </button>
+                </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- 5. FEATURED PRODUCTS SECTION (आपकी अपलोड की गई फोटो के साथ) -->
-    <section class="section-padding cream-bg" id="featured">
+        <!-- FEATURED SHOWCASE (NO PRICES - ONLY STOCK STATUS + 3D GLOW CARDS) -->
+        <section class="section-padding cream-bg" id="featured">
+            <div class="container">
+                <div class="section-header">
+                    <div class="ornament-title">
+                        <span class="orn-line"></span>
+                        <h2>Showroom Showcase</h2>
+                        <span class="orn-line"></span>
+                    </div>
+                    <p class="section-subtitle">Tap any design card to inspect — Check live showroom availability</p>
+                </div>
+
+                <div id="noSearchResults" class="no-results" style="display: none;">
+                    <p>No design matched your search. Try searching "Bridal", "Necklace", "Ring" or "Earrings".</p>
+                </div>
+
+                <div class="product-grid" id="productGrid">
+                    <!-- Card 1: bridal.jpg -->
+                    <div class="product-card tilt-glow-card" data-name="Royal Bridal Haathphool & Jhumka Set" data-category="bridal">
+                        <div class="product-img-wrap">
+                            <span class="stock-badge in-stock"><i class="fa-solid fa-circle-check"></i> In Stock</span>
+                            <button class="wishlist-btn" data-id="1" data-name="Royal Bridal Haathphool & Jhumka Set" data-status="In Stock" data-img="bridal.jpg" title="Save Design">
+                                <i class="fa-regular fa-heart"></i>
+                            </button>
+                            <img src="bridal.jpg" alt="Royal Bridal Haathphool & Jhumka Set">
+                        </div>
+                        <div class="product-info">
+                            <h3>Royal Bridal Haathphool & Jhumka</h3>
+                            <p class="design-code">Code: #SJ-101 • 22K Hallmarked</p>
+                            <button class="btn-card-wa" onclick="enquireWhatsApp('Royal Bridal Haathphool & Jhumka (#SJ-101)', 'In Stock')">
+                                <i class="fa-brands fa-whatsapp"></i> Ask Availability
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: product1.jpg -->
+                    <div class="product-card tilt-glow-card" data-name="Diamond & Gold Bridal Box Set" data-category="bridal">
+                        <div class="product-img-wrap">
+                            <span class="stock-badge new-stock"><i class="fa-solid fa-sparkles"></i> New Arrival</span>
+                            <button class="wishlist-btn" data-id="2" data-name="Diamond & Gold Bridal Box Set" data-status="New Arrival" data-img="product1.jpg" title="Save Design">
+                                <i class="fa-regular fa-heart"></i>
+                            </button>
+                            <img src="product1.jpg" alt="Diamond & Gold Bridal Box Set">
+                        </div>
+                        <div class="product-info">
+                            <h3>Diamond & Gold Bridal Box Set</h3>
+                            <p class="design-code">Code: #SJ-102 • Bridal Edition</p>
+                            <button class="btn-card-wa" onclick="enquireWhatsApp('Diamond & Gold Bridal Box Set (#SJ-102)', 'New Arrival')">
+                                <i class="fa-brands fa-whatsapp"></i> Ask Availability
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: necklace.jpg -->
+                    <div class="product-card tilt-glow-card" data-name="Royal Floral Gold Necklace Set" data-category="necklace">
+                        <div class="product-img-wrap">
+                            <span class="stock-badge in-stock"><i class="fa-solid fa-circle-check"></i> In Stock</span>
+                            <button class="wishlist-btn" data-id="3" data-name="Royal Floral Gold Necklace Set" data-status="In Stock" data-img="necklace.jpg" title="Save Design">
+                                <i class="fa-regular fa-heart"></i>
+                            </button>
+                            <img src="necklace.jpg" alt="Royal Floral Gold Necklace Set">
+                        </div>
+                        <div class="product-info">
+                            <h3>Royal Floral Gold Necklace Set</h3>
+                            <p class="design-code">Code: #SJ-103 • Pure Gold</p>
+                            <button class="btn-card-wa" onclick="enquireWhatsApp('Royal Floral Gold Necklace Set (#SJ-103)', 'In Stock')">
+                                <i class="fa-brands fa-whatsapp"></i> Ask Availability
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Card 4: ring.jpg -->
+                    <div class="product-card tilt-glow-card" data-name="Rose Gold Floral Ring & Pendant Set" data-category="rings">
+                        <div class="product-img-wrap">
+                            <span class="stock-badge out-stock"><i class="fa-solid fa-clock"></i> Made on Order</span>
+                            <button class="wishlist-btn" data-id="4" data-name="Rose Gold Floral Ring & Pendant Set" data-status="Made on Order" data-img="ring.jpg" title="Save Design">
+                                <i class="fa-regular fa-heart"></i>
+                            </button>
+                            <img src="ring.jpg" alt="Rose Gold Floral Ring & Pendant Set">
+                        </div>
+                        <div class="product-info">
+                            <h3>Rose Gold Floral Ring & Pendant</h3>
+                            <p class="design-code">Code: #SJ-104 • Custom Craft</p>
+                            <button class="btn-card-wa" onclick="enquireWhatsApp('Rose Gold Floral Ring & Pendant (#SJ-104)', 'Made on Order')">
+                                <i class="fa-brands fa-whatsapp"></i> Book Custom Order
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SIGNATURE COLLECTIONS -->
+        <section class="section-padding light-beige-bg">
+            <div class="container">
+                <div class="section-header">
+                    <div class="ornament-title">
+                        <span class="orn-line"></span>
+                        <h2>Signature Categories</h2>
+                        <span class="orn-line"></span>
+                    </div>
+                    <p class="section-subtitle">Click on any category card to experience the royal glow</p>
+                </div>
+
+                <div class="collections-showcase-grid">
+                    <div class="col-banner-card tilt-glow-card">
+                        <img src="bridal.jpg" alt="Bridal Jewellery Collection">
+                        <div class="col-overlay">
+                            <span class="col-tag">In Stock at Showroom</span>
+                            <h3>Bridal Jewellery Collection</h3>
+                            <p>Complete Dulhan sets, Haathphool & Jhumkas.</p>
+                            <button class="btn-gold-sm" onclick="enquireWhatsApp('Bridal Jewellery Collection', 'Stock Enquiry')">Check Bridal Stock →</button>
+                        </div>
+                    </div>
+
+                    <div class="col-banner-card tilt-glow-card">
+                        <img src="necklace.jpg" alt="Necklace Collection">
+                        <div class="col-overlay">
+                            <span class="col-tag">Fresh Stock Available</span>
+                            <h3>Necklace Collection</h3>
+                            <p>22K Hallmarked gold chokers & floral sets.</p>
+                            <button class="btn-gold-sm" onclick="enquireWhatsApp('Necklace Collection', 'Stock Enquiry')">Check Necklace Stock →</button>
+                        </div>
+                    </div>
+
+                    <div class="col-banner-card tilt-glow-card">
+                        <img src="earrings.jpg" alt="Earrings Collection">
+                        <div class="col-overlay">
+                            <span class="col-tag">Limited Pieces</span>
+                            <h3>Earrings & Layered Chains</h3>
+                            <p>Gold hoops, chandbalis & daily-wear chains.</p>
+                            <button class="btn-gold-sm" onclick="enquireWhatsApp('Earrings Collection', 'Stock Enquiry')">Check Earrings Stock →</button>
+                        </div>
+                    </div>
+
+                    <div class="col-banner-card tilt-glow-card">
+                        <img src="ring.jpg" alt="Rings Collection">
+                        <div class="col-overlay">
+                            <span class="col-tag">Custom & Ready</span>
+                            <h3>Rings & Pendants</h3>
+                            <p>Rose gold floral rings & solitaire bands.</p>
+                            <button class="btn-gold-sm" onclick="enquireWhatsApp('Rings Collection', 'Stock Enquiry')">Check Rings Stock →</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =========================================================
+         PAGE 2: NEW STOCK GALLERY (अलग पेज - सारा नया माल यहाँ दिखेगा)
+         ========================================================= -->
+    <section id="gallery-page" class="spa-page section-padding cream-bg">
         <div class="container">
             <div class="section-header">
                 <div class="ornament-title">
                     <span class="orn-line"></span>
-                    <h2>Our Featured Collection</h2>
+                    <h2 class="italian-heading">New Stock Arrivals Gallery</h2>
                     <span class="orn-line"></span>
                 </div>
-                <p class="section-subtitle">Grace in Every Piece — Handcrafted Perfection</p>
+                <p class="section-subtitle">Latest Jewellery Designs Arrived at SJ SONS JEWELLERYS</p>
             </div>
 
-            <!-- Live Search No Result Message -->
-            <div id="noSearchResults" class="no-results" style="display: none;">
-                <p>No jewellery matched your search. Try searching "Necklace", "Bridal", "Ring" or "Earrings".</p>
+            <!-- Filter Buttons for Stock Status -->
+            <div class="gallery-filters">
+                <button class="g-filter-btn active" onclick="filterGallery('all', this)">All Arrivals</button>
+                <button class="g-filter-btn" onclick="filterGallery('in-stock', this)">In Stock Now</button>
+                <button class="g-filter-btn" onclick="filterGallery('out-stock', this)">Out of Stock / Bookable</button>
             </div>
 
-            <div class="product-grid" id="productGrid">
-                <!-- Product 1: bridal.jpg (हाथफूल और झुमके वाली फोटो सबसे पहले) -->
-                <div class="product-card" data-name="Royal Bridal Haathphool & Jhumka Set" data-category="bridal">
+            <!-- Live Photo Preview Uploader (Showroom Owner Preview Tool) -->
+            <div class="owner-preview-bar">
+                <div>
+                    <h4><i class="fa-solid fa-camera-retro"></i> Add / Preview New Stock Photo</h4>
+                    <p>Select a photo from your phone to preview it instantly in the gallery</p>
+                </div>
+                <label class="btn-gold-sm" style="cursor:pointer;">
+                    <i class="fa-solid fa-plus"></i> Select New Photo
+                    <input type="file" id="newStockPhotoInput" accept="image/*" style="display:none;">
+                </label>
+            </div>
+
+            <!-- Gallery Grid -->
+            <div class="product-grid" id="stockGalleryGrid">
+                <div class="product-card tilt-glow-card gallery-item" data-stock="in-stock">
                     <div class="product-img-wrap">
-                        <span class="tag-badge">Bestseller</span>
-                        <button class="wishlist-btn" data-id="1" data-name="Royal Bridal Haathphool & Jhumka Set" data-price="₹52,999" data-img="bridal.jpg" title="Add to Wishlist">
-                            <i class="fa-regular fa-heart"></i>
-                        </button>
-                        <img src="bridal.jpg" alt="Royal Bridal Haathphool & Jhumka Set">
+                        <span class="stock-badge new-stock">Just Arrived</span>
+                        <img src="hero.jpg" alt="Royal Bridal Nath Set">
                     </div>
                     <div class="product-info">
-                        <h3>Royal Bridal Haathphool & Jhumka Set</h3>
-                        <div class="price-row">
-                            <span class="curr-price">₹52,999</span>
-                            <span class="old-price">₹59,999</span>
-                        </div>
-                        <button class="btn-card-wa" onclick="enquireWhatsApp('Royal Bridal Haathphool & Jhumka Set', '₹52,999')">
-                            <i class="fa-brands fa-whatsapp"></i> Enquire on WhatsApp
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Product 2: product1.jpg -->
-                <div class="product-card" data-name="Diamond & Gold Bridal Box Set" data-category="bridal">
-                    <div class="product-img-wrap">
-                        <span class="tag-badge">22K Hallmark</span>
-                        <button class="wishlist-btn" data-id="2" data-name="Diamond & Gold Bridal Box Set" data-price="₹64,500" data-img="product1.jpg" title="Add to Wishlist">
-                            <i class="fa-regular fa-heart"></i>
-                        </button>
-                        <img src="product1.jpg" alt="Diamond & Gold Bridal Box Set">
-                    </div>
-                    <div class="product-info">
-                        <h3>Diamond & Gold Bridal Box Set</h3>
-                        <div class="price-row">
-                            <span class="curr-price">₹64,500</span>
-                            <span class="old-price">₹71,000</span>
-                        </div>
-                        <button class="btn-card-wa" onclick="enquireWhatsApp('Diamond & Gold Bridal Box Set', '₹64,500')">
-                            <i class="fa-brands fa-whatsapp"></i> Enquire on WhatsApp
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Product 3: necklace.jpg -->
-                <div class="product-card" data-name="Royal Floral Gold Necklace Set" data-category="necklace">
-                    <div class="product-img-wrap">
-                        <button class="wishlist-btn" data-id="3" data-name="Royal Floral Gold Necklace Set" data-price="₹44,999" data-img="necklace.jpg" title="Add to Wishlist">
-                            <i class="fa-regular fa-heart"></i>
-                        </button>
-                        <img src="necklace.jpg" alt="Royal Floral Gold Necklace Set">
-                    </div>
-                    <div class="product-info">
-                        <h3>Royal Floral Gold Necklace Set</h3>
-                        <div class="price-row">
-                            <span class="curr-price">₹44,999</span>
-                            <span class="old-price">₹49,500</span>
-                        </div>
-                        <button class="btn-card-wa" onclick="enquireWhatsApp('Royal Floral Gold Necklace Set', '₹44,999')">
-                            <i class="fa-brands fa-whatsapp"></i> Enquire on WhatsApp
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Product 4: ring.jpg -->
-                <div class="product-card" data-name="Rose Gold Floral Ring & Pendant Set" data-category="rings">
-                    <div class="product-img-wrap">
-                        <span class="tag-badge">New Arrival</span>
-                        <button class="wishlist-btn" data-id="4" data-name="Rose Gold Floral Ring & Pendant Set" data-price="₹19,499" data-img="ring.jpg" title="Add to Wishlist">
-                            <i class="fa-regular fa-heart"></i>
-                        </button>
-                        <img src="ring.jpg" alt="Rose Gold Floral Ring & Pendant Set">
-                    </div>
-                    <div class="product-info">
-                        <h3>Rose Gold Floral Ring & Pendant Set</h3>
-                        <div class="price-row">
-                            <span class="curr-price">₹19,499</span>
-                            <span class="old-price">₹22,999</span>
-                        </div>
-                        <button class="btn-card-wa" onclick="enquireWhatsApp('Rose Gold Floral Ring & Pendant Set', '₹19,499')">
-                            <i class="fa-brands fa-whatsapp"></i> Enquire on WhatsApp
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 6. FOUR DEDICATED COLLECTION SHOWCASES -->
-    <section class="section-padding light-beige-bg">
-        <div class="container">
-            <div class="section-header">
-                <div class="ornament-title">
-                    <span class="orn-line"></span>
-                    <h2>Signature Collections</h2>
-                    <span class="orn-line"></span>
-                </div>
-                <p class="section-subtitle">Curated for Weddings, Festivals & Everyday Royalty</p>
-            </div>
-
-            <div class="collections-showcase-grid">
-                <!-- Bridal Jewellery Collection (bridal.jpg) -->
-                <div class="col-banner-card" id="bridal-sec">
-                    <img src="bridal.jpg" alt="Bridal Jewellery Collection">
-                    <div class="col-overlay">
-                        <span class="col-tag">Wedding Special</span>
-                        <h3>Bridal Jewellery Collection</h3>
-                        <p>Complete Dulhan sets, Haathphool & Jhumkas crafted for your big day.</p>
-                        <button class="btn-gold-sm" onclick="enquireWhatsApp('Bridal Jewellery Collection', 'Catalogue')">Explore Bridal <i class="fa-solid fa-arrow-right"></i></button>
-                    </div>
-                </div>
-
-                <!-- Necklace Collection (necklace.jpg) -->
-                <div class="col-banner-card" id="necklace-sec">
-                    <img src="necklace.jpg" alt="Necklace Collection">
-                    <div class="col-overlay">
-                        <span class="col-tag">Royal Heritage</span>
-                        <h3>Necklace Collection</h3>
-                        <p>Intricately carved 22K gold chokers & floral diamond sets.</p>
-                        <button class="btn-gold-sm" onclick="enquireWhatsApp('Necklace Collection', 'Catalogue')">Explore Necklaces <i class="fa-solid fa-arrow-right"></i></button>
-                    </div>
-                </div>
-
-                <!-- Earrings Collection (earrings.jpg) -->
-                <div class="col-banner-card" id="earrings-sec">
-                    <img src="earrings.jpg" alt="Earrings Collection">
-                    <div class="col-overlay">
-                        <span class="col-tag">Timeless Charm</span>
-                        <h3>Earrings & Layered Chains</h3>
-                        <p>Modern gold hoops, chandbalis & daily-wear chains.</p>
-                        <button class="btn-gold-sm" onclick="enquireWhatsApp('Earrings Collection', 'Catalogue')">Explore Earrings <i class="fa-solid fa-arrow-right"></i></button>
-                    </div>
-                </div>
-
-                <!-- Rings Collection (ring.jpg) -->
-                <div class="col-banner-card" id="rings-sec">
-                    <img src="ring.jpg" alt="Rings Collection">
-                    <div class="col-overlay">
-                        <span class="col-tag">Forever Bond</span>
-                        <h3>Rings & Pendants Collection</h3>
-                        <p>Rose gold floral rings, engagement solitaires & couple bands.</p>
-                        <button class="btn-gold-sm" onclick="enquireWhatsApp('Rings Collection', 'Catalogue')">Explore Rings <i class="fa-solid fa-arrow-right"></i></button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 7. TRUST & WHY CHOOSE US BAR -->
-    <section class="trust-bar">
-        <div class="container trust-grid">
-            <div class="trust-item">
-                <i class="fa-regular fa-gem"></i>
-                <div>
-                    <h4>100% BIS Hallmarked</h4>
-                    <p>Certified Gold & IGI Diamonds</p>
-                </div>
-            </div>
-            <div class="trust-item">
-                <i class="fa-solid fa-arrows-rotate"></i>
-                <div>
-                    <h4>Lifetime Exchange</h4>
-                    <p>100% Value on Old Gold</p>
-                </div>
-            </div>
-            <div class="trust-item">
-                <i class="fa-solid fa-gift"></i>
-                <div>
-                    <h4>Royal Gift Packaging</h4>
-                    <p>Tamper-Proof Luxury Boxes</p>
-                </div>
-            </div>
-            <div class="trust-item">
-                <i class="fa-solid fa-headset"></i>
-                <div>
-                    <h4>24×7 Personal Stylist</h4>
-                    <p>Video Call Jewellery Selection</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 8. ABOUT OUR STORE (story.jpg) -->
-    <section class="section-padding cream-bg" id="about">
-        <div class="container about-grid">
-            <div class="about-img-box">
-                <img src="story.jpg" alt="SJ Sons Jewellerys Heritage">
-                <div class="exp-badge">
-                    <span class="exp-num">100%</span>
-                    <span class="exp-txt">Pure Trust & Purity</span>
-                </div>
-            </div>
-            <div class="about-content">
-                <span class="sub-label">OUR HERITAGE</span>
-                <h2>Crafting Purity & Royal Legacy at SJ SONS JEWELLERYS</h2>
-                <p>At <strong>SJ SONS JEWELLERYS</strong>, every ornament tells a story of unmatched artistry, purity, and timeless tradition. From intricate bridal masterpieces to elegant daily-wear gold and silver designs, our artisans blend royal heritage with modern sophistication.</p>
-                <p>Every piece comes with guaranteed BIS Hallmark certification, transparent pricing, and our promise of lifelong trust.</p>
-                <div class="about-highlights">
-                    <div><i class="fa-solid fa-check-circle"></i> Custom Bridal Orders</div>
-                    <div><i class="fa-solid fa-check-circle"></i> Zero Hidden Making Cha pl
+                        <h3>Royal Bridal Pearl Nath & Choker</h3>
+                        <p class="design-code">Status: Available at Showroom</p>
+                        <button class="btn-card-wa" onclick="enquireWhatsApp('Royal Bridal Pearl Nath & Choker', 'Gallery Stock')">
+                            <i class="fa-brands 
